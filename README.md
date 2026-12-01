@@ -1,11 +1,62 @@
 # springboot-alert2
 
-### Things todo list:
+[![Java CI with Maven](https://github.com/hendisantika/springboot-alert2/actions/workflows/maven.yml/badge.svg)](https://github.com/hendisantika/springboot-alert2/actions/workflows/maven.yml)
+![Java](https://img.shields.io/badge/Java-25-orange?logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.0-6DB33F?logo=springboot)
+![Dependabot](https://img.shields.io/badge/Dependabot-enabled-025E8C?logo=dependabot)
+
+Simple Spring Boot + Thymeleaf demo showing how to use [SweetAlert2](https://sweetalert2.github.io/) (served via
+WebJars) together with jQuery AJAX calls.
+
+![Screenshot](img.png)
+
+## Tech Stack
+
+| Component   | Version |
+|-------------|---------|
+| Java (JDK)  | 25      |
+| Spring Boot | 4.2.0   |
+| Thymeleaf   | managed by Spring Boot |
+| SweetAlert2 | 11.26.26 (WebJar) |
+| jQuery      | 4.1.0 (WebJar) |
+| Build tool  | Maven (wrapper included) |
+
+## Prerequisites
+
+- JDK 25 (e.g. [Eclipse Temurin](https://adoptium.net/) or Amazon Corretto)
+- No local Maven installation needed — use the bundled `./mvnw` wrapper
+
+## Things todo list
 
 1. Clone this repository: `git clone https://github.com/hendisantika/springboot-alert2`
 2. Navigate to the folder: `cd springboot-alert2`
-3. Run the application: `mvn clean spring-boot:run`
+3. Run the application: `./mvnw clean spring-boot:run`
 4. Open your favorite browser: http://localhost:8080
+
+### Build & test
+
+```shell
+./mvnw clean verify          # compile, run tests and package
+java -jar target/springboot-alert2-0.0.1-SNAPSHOT.jar
+```
+
+### Endpoints
+
+| Method | Path    | Description                                                  |
+|--------|---------|--------------------------------------------------------------|
+| GET    | `/`     | Demo page with SweetAlert2 dialogs                           |
+| GET    | `/{id}` | Returns `true` when `id` equals `OK` (case-insensitive), else `false` |
+
+## CI/CD & Dependency Management
+
+- **GitHub Actions** (`.github/workflows/maven.yml`): builds and tests on JDK 25 for every push and pull request to
+  `main`. On pushes to `main` it also submits the Maven dependency graph to GitHub for better Dependabot alerts.
+- **Dependabot** (`.github/dependabot.yml`):
+  - Maven updates checked daily (05:00 Asia/Jakarta), grouped into `spring-boot`, `webjars` and `maven-plugins`.
+  - GitHub Actions updates checked weekly and grouped into a single PR.
+  - PRs are labeled and use conventional commit prefixes (`chore(deps)`, `ci(deps)`).
+
+## SweetAlert2 Reference
 
 | Common parameters   |                      |                                                                                                                                                                                                                                                |
 |---------------------|----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
