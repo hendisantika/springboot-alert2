@@ -8,7 +8,17 @@
 Simple Spring Boot + Thymeleaf demo showing how to use [SweetAlert2](https://sweetalert2.github.io/) (served via
 WebJars) together with jQuery AJAX calls.
 
-![Screenshot](img.png)
+## Screenshots
+
+![Home page](docs/images/home.png)
+
+| Situation type (success) | HTML content |
+|:---:|:---:|
+| ![Success alert](docs/images/alert-success.png) | ![HTML alert](docs/images/alert-html.png) |
+| **Custom background** | **Input dialog** |
+| ![Background alert](docs/images/alert-background.png) | ![Input alert](docs/images/alert-input.png) |
+| **Confirm / cancel buttons** | **AJAX request (`/OK` → `true`)** |
+| ![Confirm alert](docs/images/alert-confirm.png) | ![AJAX alert](docs/images/alert-ajax.png) |
 
 ## Tech Stack
 
