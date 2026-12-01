@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
-    <link href="webjars/sweetalert2/11.1.2/dist/sweetalert2.min.css" rel="stylesheet">
-    <script src="webjars/sweetalert2/11.1.2/dist/sweetalert2.min.js"></script>
-    <script src="webjars/jquery/3.6.0/jquery.min.js"></script>
+    <title>Spring Boot SweetAlert2 Demo</title>
+    <link href="webjars/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <script src="webjars/sweetalert2/dist/sweetalert2.min.js"></script>
+    <script src="webjars/jquery/jquery.min.js"></script>
 </head>
 <body>
 <button class="btn1">Basic Information</button>
@@ -30,14 +30,14 @@
         Swal.fire({
             title: "title",
             text: "text",
-            type: "success"
+            icon: "success"
         })
     });
     $(".btn3").click(function () {
         Swal.fire({
             title: "title",
             html: "<a href='javascript:void(alert(0))'>Hyperlinks</a>",
-            type: "info"
+            icon: "info"
         })
     });
     $(".btn4").click(function () {
@@ -53,7 +53,7 @@
         Swal.fire({
             title: "title",
             text: "picture",
-            type: "error",
+            icon: "error",
             background: "#d8dcfa",     // Prompt box background
             backdrop: "#f0f0f0 url('https://sweetalert2.github.io/images/trees.png')"                //页面背景
         })
@@ -62,7 +62,7 @@
         Swal.fire({
             title: "title",
             text: "Automatically close after two seconds",
-            type: "question",
+            icon: "question",
             timer: 2000
         })
     });
@@ -70,15 +70,15 @@
         Swal.fire({
             title: "title",
             html: "<strong>Automatically close after milliseconds</strong>",
-            type: "question",
+            icon: "question",
             timer: 2000,
-            onBeforeOpen: function () {
+            didOpen: function () {
                 Swal.showLoading();     //Welcome to the group @ayn_tel s as BE Engineer
                 timeInterval = setInterval(function () {
-                    Swal.getContent().querySelector("strong").textContent = Swal.getTimerLeft();
+                    Swal.getHtmlContainer().querySelector("strong").textContent = Swal.getTimerLeft();
                 }, 100);
             },
-            onClose: function () {
+            willClose: function () {
                 clearInterval(timeInterval);
             }
         })
@@ -87,19 +87,19 @@
         Swal.fire({
             title: "Title One",
             input: "text",
-            type: "question"
+            icon: "question"
         }).then(function (result) {
             Swal.fire({
                 title: "Title Two",
                 text: "Output content:" + result.value,
-                type: "success"
+                icon: "success"
             })
         })
     });
     $(".btn9").click(function () {
         Swal.fire({
             title: "delete or not",
-            type: "warning",
+            icon: "warning",
             confirmButtonText: "confirm",      // Modify the text information of the confirm button
             confirmButtonColor: "lightgreen",     // Modify the color of the confirm button
             showCancelButton: true,           // Start cancel button
@@ -110,7 +110,7 @@
     $(".btn10").click(function () {
         Swal.fire({
             title: "delete or not",
-            type: "warning",
+            icon: "warning",
             confirmButtonText: "confirm",       // Modify the text information of the confirm button
             showCancelButton: true,           // Start cancel button
             cancelButtonText: "Cancel"         // Modify the text information of the cancel button
@@ -118,12 +118,12 @@
             if (result.value) {
                 Swal.fire({
                     title: "successfully deleted",
-                    type: "success"
+                    icon: "success"
                 })
             } else {
                 Swal.fire({
                     title: "failed to delete",
-                    type: "error"
+                    icon: "error"
                 })
             }
         })
@@ -132,25 +132,25 @@
         Swal.fire({
             title: "delete or not",
             input: "text",
-            type: "warning",
+            icon: "warning",
             confirmButtonText: "confirm",        // Modify the text information of the confirm button
             showCancelButton: true,           // Start cancel button
             cancelButtonText: "Cancel"        // Modify the text information of the cancel button
 
         }).then(function (result) {
             if (result.value) {
-                $.post("/" + result.value, callBack, "json");
+                $.get("/" + result.value, callBack, "json");
 
                 function callBack(data) {
                     if (data == true) {
                         Swal.fire({
                             title: "successfully deleted",
-                            type: "success"
+                            icon: "success"
                         })
                     } else {
                         Swal.fire({
                             title: "failed to delete",
-                            type: "error"
+                            icon: "error"
                         })
                     }
                 }
