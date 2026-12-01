@@ -14,7 +14,7 @@
     <name>springboot-alert2</name>
     <description>springboot-alert2</description>
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
         <sweetalert2.version>11.26.26</sweetalert2.version>
         <jquery.version>4.1.0</jquery.version>
     </properties>
